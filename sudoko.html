@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sudoku Puzzle</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to bottom right, #f0f4f8, #d9e8ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: #333;
+            font-size: 32px;
+        }
+
+        .container {
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .row {
+            display: flex;
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            text-align: center;
+            font-size: 18px;
+            border: 1px solid #bbb;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .cell:focus {
+            border: 2px solid #007bff;
+            background-color: #e7f1ff;
+        }
+
+        .lightBackground {
+            background-color: #f0f0f0;
+        }
+
+        .darkBackground {
+            background-color: #ffffff;
+        }
+
+        .cell[readonly] {
+            background-color: #dfe6e9;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .buttonContainer {
+            margin-top: 25px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        button,
+        .btn-custom {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-decoration: none;
+        }
+
+        button:hover,
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-custom {
+            display: inline-block;
+            line-height: normal;
+        }
+
+        @media (max-width: 600px) {
+            .cell {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+
+            button,
+            .btn-custom {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sudoku Puzzle</h1>
+
+    <div class="container" id="container"></div>
+
+    <div class="buttonContainer">
+        <a href="dti.html" class="btn-custom">⬅ Back</a>
+        <button id="solveButton">Solve</button>
+        <button id="resetButton">Reset</button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const container = document.getElementById("container");
+
+            function generateRandomSudoku() {
+                return [
+                    [5, 3, 0, 0, 7, 0, 0, 0, 0],
+                    [6, 0, 0, 1, 9, 5, 0, 0, 0],
+                    [0, 9, 8, 0, 0, 0, 0, 6, 0],
+                    [8, 0, 0, 0, 6, 0, 0, 0, 3],
+                    [4, 0, 0, 8, 0, 3, 0, 0, 1],
+                    [7, 0, 0, 0, 2, 0, 0, 0, 6],
+                    [0, 6, 0, 0, 0, 0, 2, 8, 0],
+                    [0, 0, 0, 4, 1, 9, 0, 0, 5],
+                    [0, 0, 0, 0, 8, 0, 0, 7, 9]
+                ];
+            }
+
+            function solveSudoku(board) {
+                const solvedPuzzle = JSON.parse(JSON.stringify(board));
+                solveHelper(solvedPuzzle);
+                return solvedPuzzle;
+            }
+
+            function solveHelper(board) {
+                const emptyCell = findEmptyCell(board);
+                if (!emptyCell) return true;
+
+                const [row, col] = emptyCell;
+                for (let num = 1; num <= 9; num++) {
+                    if (isValidMove(board, row, col, num)) {
+                        board[row][col] = num;
+                        if (solveHelper(board)) return true;
+                        board[row][col] = 0;
+                    }
+                }
+                return false;
+            }
+
+            function findEmptyCell(board) {
+                for (let row = 0; row < 9; row++) {
+                    for (let col = 0; col < 9; col++) {
+                        if (board[row][col] === 0) {
+                            return [row, col];
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function isValidMove(board, row, col, num) {
+                for (let i = 0; i < 9; i++) {
+                    if (board[row][i] === num || board[i][col] === num) {
+                        return false;
+                    }
+                }
+
+                const startRow = Math.floor(row / 3) * 3;
+                const startCol = Math.floor(col / 3) * 3;
+                for (let i = startRow; i < startRow + 3; i++) {
+                    for (let j = startCol; j < startCol + 3; j++) {
+                        if (board[i][j] === num) {
+                            return false;
+                        }
+                    }
+                }
+
+                return true;
+            }
+
+            function createSudokuGrid(puzzle) {
+                container.innerHTML = '';
+                puzzle.forEach((row, rowIndex) => {
+                    const rowElement = document.createElement('div');
+                    rowElement.classList.add('row');
+                    row.forEach((cell, columnIndex) => {
+                        const cellElement = document.createElement('input');
+                        cellElement.classList.add('cell');
+                        cellElement.classList.add((Math.floor(rowIndex / 3) + Math.floor(columnIndex / 3)) % 2 === 0 ? 'lightBackground' : 'darkBackground');
+                        cellElement.type = 'text';
+                        cellElement.maxLength = 1;
+                        cellElement.value = cell !== 0 ? cell : '';
+                        if (cell !== 0) {
+                            cellElement.readOnly = true;
+                        }
+                        rowElement.appendChild(cellElement);
+                    });
+                    container.appendChild(rowElement);
+                });
+            }
+
+            let initialPuzzle = generateRandomSudoku();
+            let puzzle = JSON.parse(JSON.stringify(initialPuzzle));
+            let solvedPuzzle = [];
+
+            function solvePuzzle() {
+                solvedPuzzle = solveSudoku(puzzle);
+                createSudokuGrid(solvedPuzzle);
+            }
+
+            function resetPuzzle() {
+                initialPuzzle = generateRandomSudoku();
+                puzzle = JSON.parse(JSON.stringify(initialPuzzle));
+                solvedPuzzle = [];
+                createSudokuGrid(puzzle);
+            }
+
+            createSudokuGrid(puzzle);
+            document.getElementById("solveButton").addEventListener("click", solvePuzzle);
+            document.getElementById("resetButton").addEventListener("click", resetPuzzle);
+        });
+    </script>
+
+</body>
+</html>

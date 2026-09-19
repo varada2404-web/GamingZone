@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Favourite Games</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="dti.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .favourite-games-heading {
+            text-align: center;
+            font-weight: bold;
+            margin: 30px 0;
+            color: #343a40;
+        }
+
+        .card {
+            margin-bottom: 30px;
+        }
+
+        .card img {
+            max-height: 200px;
+            object-fit: cover;
+        }
+
+        .btn-custom {
+            background-color: #007bff;
+            color: white;
+            border: none;
+        }
+
+        .btn-custom:hover {
+            background-color: #0056b3;
+        }
+
+        .back-button {
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="back-button">
+        <a href="main.html" class="btn btn-secondary">← BACK</a>
+    </div>
+
+    <h3 class="favourite-games-heading">SELECT YOUR FAVOURITE GAME</h3>
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="row no-gutters">
+                        <div class="col-md-5">
+                            <img src="https://store-images.s-microsoft.com/image/apps.51614.14043557400480129.785a8c27-f3e7-4873-a3fb-94a2c71337d6.3ec510c9-bd42-4693-a2d2-ab63cf055fee?h=1280" class="card-img" alt="Sudoku">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <h5 class="card-title">Sudoku</h5>
+                                <p class="card-text">Sudoku is a logic-based puzzle game where players fill a 9x9 grid with digits so that each column, row, and section contains all the numbers from 1 to 9.</p>
+                                <a href="sudoko.html" class="btn btn-custom">Play Game</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="row no-gutters">
+                        <div class="col-md-5">
+                            <img src="https://cdn.mos.cms.futurecdn.net/sy6ZaZCSZSC8Kf6xC9npyM-500-80.jpg" class="card-img" alt="Rock Paper Scissors">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <h5 class="card-title">Rock-Paper-Scissors</h5>
+                                <p class="card-text">A classic hand game played with gestures. Rock beats scissors, scissors beats paper, and paper beats rock!</p>
+                                <a href="rockpaperscissor.html" class="btn btn-custom">Play Game</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="row no-gutters">
+                        <div class="col-md-5">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToal_IoBvfVvFCAOvyOwNTIMfMwWvXySNQhg&s" class="card-img" alt="Number Guessing">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <h5 class="card-title">Number Guessing</h5>
+                                <p class="card-text">Try to guess the number chosen by the computer. A fun game that challenges your logical guessing skills!</p>
+                                <a href="guessing name.html" class="btn btn-custom">Play Game</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://d1tgh8fmlzexmh.cloudfront.net/ccbp-static-website/js/ccbp-ui-kit.js"></script>
+</body>
+</html>
